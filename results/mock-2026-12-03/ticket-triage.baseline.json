@@ -1,0 +1,1718 @@
+{
+  "run_id": "fd2b5945d52a",
+  "name": "ticket-triage",
+  "created_at": "2026-12-03T13:10:44+00:00",
+  "provider": "mock",
+  "model": "mock",
+  "config": {
+    "name": "ticket-triage",
+    "dataset": "tickets.jsonl",
+    "target": {
+      "type": "python",
+      "path": "target.py"
+    },
+    "label": {
+      "expected_field": "category",
+      "output_field": "category"
+    },
+    "graders": [
+      {
+        "type": "json_schema",
+        "schema": {
+          "type": "object",
+          "required": [
+            "category"
+          ],
+          "properties": {
+            "category": {
+              "enum": [
+                "billing",
+                "shipping",
+                "returns_refunds",
+                "account_access",
+                "technical",
+                "product_question"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "type": "exact_match",
+        "name": "category",
+        "field": "category"
+      }
+    ]
+  },
+  "results": [
+    {
+      "case_id": "t01",
+      "tags": [
+        "billing"
+      ],
+      "input": "I was charged twice for my last purchase. Please fix this.",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00012614800016308436,
+      "input_tokens": 127,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "billing",
+      "predicted_label": "billing",
+      "error": null
+    },
+    {
+      "case_id": "t02",
+      "tags": [
+        "shipping"
+      ],
+      "input": "Where is my package? Order ORD-10234 was supposed to arrive Monday.",
+      "output": "{\"category\": \"shipping\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00013914100009060348,
+      "input_tokens": 127,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "shipping",
+      "predicted_label": "shipping",
+      "error": null
+    },
+    {
+      "case_id": "t03",
+      "tags": [
+        "account_access"
+      ],
+      "input": "I can't log in. The password reset email never shows up.",
+      "output": "{\"category\": \"account_access\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00007512399997722241,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "account_access",
+      "predicted_label": "account_access",
+      "error": null
+    },
+    {
+      "case_id": "t04",
+      "tags": [
+        "product_question"
+      ],
+      "input": "Does the blender come with a spare jar?",
+      "output": "{\"category\": \"product_question\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.0000731200002519472,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "product_question",
+      "predicted_label": "product_question",
+      "error": null
+    },
+    {
+      "case_id": "t05",
+      "tags": [
+        "returns_refunds"
+      ],
+      "input": "I want to return the jacket from order ORD-20811, it's too small.",
+      "output": "{\"category\": \"returns_refunds\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006769199990230845,
+      "input_tokens": 128,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "returns_refunds",
+      "predicted_label": "returns_refunds",
+      "error": null
+    },
+    {
+      "case_id": "t06",
+      "tags": [
+        "technical"
+      ],
+      "input": "The app crashes every time I open the checkout page.",
+      "output": "{\"category\": \"technical\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.0001312819999839121,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "technical",
+      "predicted_label": "technical",
+      "error": null
+    },
+    {
+      "case_id": "t07",
+      "tags": [
+        "billing"
+      ],
+      "input": "Can I update the card on file for my subscription?",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00007040399987090495,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "billing",
+      "predicted_label": "billing",
+      "error": null
+    },
+    {
+      "case_id": "t08",
+      "tags": [
+        "shipping"
+      ],
+      "input": "Tracking for ORD-33470 hasn't updated in 6 days.",
+      "output": "{\"category\": \"shipping\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006604300006074482,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "shipping",
+      "predicted_label": "shipping",
+      "error": null
+    },
+    {
+      "case_id": "t09",
+      "tags": [
+        "account_access",
+        "urgent"
+      ],
+      "input": "Someone changed my account email without my permission. URGENT.",
+      "output": "{\"category\": \"account_access\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006367800006046309,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "account_access",
+      "predicted_label": "account_access",
+      "error": null
+    },
+    {
+      "case_id": "t10",
+      "tags": [
+        "product_question"
+      ],
+      "input": "Is the 65W charger compatible with the older laptop model?",
+      "output": "{\"category\": \"product_question\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.0000641219999124587,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "product_question",
+      "predicted_label": "product_question",
+      "error": null
+    },
+    {
+      "case_id": "t11",
+      "tags": [
+        "returns_refunds"
+      ],
+      "input": "Refund for ORD-41902 still not on my card after two weeks.",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": false,
+          "score": 0.0,
+          "reason": "expected 'returns_refunds', got 'billing'"
+        }
+      ],
+      "passed": false,
+      "latency_s": 0.00009645299996918766,
+      "input_tokens": 128,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "returns_refunds",
+      "predicted_label": "billing",
+      "error": null
+    },
+    {
+      "case_id": "t12",
+      "tags": [
+        "technical"
+      ],
+      "input": "Your website shows a 500 error when I try to save my address.",
+      "output": "{\"category\": \"technical\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006516500025099958,
+      "input_tokens": 127,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "technical",
+      "predicted_label": "technical",
+      "error": null
+    },
+    {
+      "case_id": "t13",
+      "tags": [
+        "billing"
+      ],
+      "input": "Why was I billed for a plan I cancelled last month?",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006272999962675385,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "billing",
+      "predicted_label": "billing",
+      "error": null
+    },
+    {
+      "case_id": "t14",
+      "tags": [
+        "returns_refunds",
+        "multi_issue"
+      ],
+      "input": "The box for ORD-51177 arrived crushed and the glasses inside are broken.",
+      "output": "{\"category\": \"returns_refunds\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006552600007125875,
+      "input_tokens": 130,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "returns_refunds",
+      "predicted_label": "returns_refunds",
+      "error": null
+    },
+    {
+      "case_id": "t15",
+      "tags": [
+        "account_access"
+      ],
+      "input": "How do I turn on two-factor authentication?",
+      "output": "{\"category\": \"account_access\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006133399983809795,
+      "input_tokens": 123,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "account_access",
+      "predicted_label": "account_access",
+      "error": null
+    },
+    {
+      "case_id": "t16",
+      "tags": [
+        "shipping"
+      ],
+      "input": "Do you ship to Canada and how long does it take?",
+      "output": "{\"category\": \"shipping\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006175399994390318,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "shipping",
+      "predicted_label": "shipping",
+      "error": null
+    },
+    {
+      "case_id": "t17",
+      "tags": [
+        "billing",
+        "ambiguous"
+      ],
+      "input": "Promo code SAVE20 isn't being applied at checkout.",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006026400023984024,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "billing",
+      "predicted_label": "billing",
+      "error": null
+    },
+    {
+      "case_id": "t18",
+      "tags": [
+        "shipping"
+      ],
+      "input": "Order ORD-60032 says delivered but nothing is at my door.",
+      "output": "{\"category\": \"shipping\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006114000007073628,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "shipping",
+      "predicted_label": "shipping",
+      "error": null
+    },
+    {
+      "case_id": "t19",
+      "tags": [
+        "product_question"
+      ],
+      "input": "What is the warranty period on the headphones?",
+      "output": "{\"category\": \"product_question\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006054200002836296,
+      "input_tokens": 123,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "product_question",
+      "predicted_label": "product_question",
+      "error": null
+    },
+    {
+      "case_id": "t20",
+      "tags": [
+        "technical"
+      ],
+      "input": "Notifications stopped working on Android after the update.",
+      "output": "{\"category\": \"technical\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00005990599993310752,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "technical",
+      "predicted_label": "technical",
+      "error": null
+    },
+    {
+      "case_id": "t21",
+      "tags": [
+        "billing"
+      ],
+      "input": "I need an invoice with my company VAT number for ORD-70415.",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.000062733000049775,
+      "input_tokens": 127,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "billing",
+      "predicted_label": "billing",
+      "error": null
+    },
+    {
+      "case_id": "t22",
+      "tags": [
+        "account_access",
+        "urgent"
+      ],
+      "input": "My account got locked after too many attempts, I need access asap for work.",
+      "output": "{\"category\": \"account_access\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00009027700025399099,
+      "input_tokens": 130,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "account_access",
+      "predicted_label": "account_access",
+      "error": null
+    },
+    {
+      "case_id": "t23",
+      "tags": [
+        "returns_refunds"
+      ],
+      "input": "Can I exchange the shoes in ORD-72290 for a bigger size instead of a refund?",
+      "output": "{\"category\": \"returns_refunds\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00007024100023045321,
+      "input_tokens": 129,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "returns_refunds",
+      "predicted_label": "returns_refunds",
+      "error": null
+    },
+    {
+      "case_id": "t24",
+      "tags": [
+        "product_question"
+      ],
+      "input": "The size guide says M fits 38-40 chest, is that in inches?",
+      "output": "{\"category\": \"product_question\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.0000627399999757472,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "product_question",
+      "predicted_label": "product_question",
+      "error": null
+    },
+    {
+      "case_id": "t25",
+      "tags": [
+        "billing",
+        "ambiguous"
+      ],
+      "input": "Payment keeps failing with my Visa even though the bank says it's fine.",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006409299976439797,
+      "input_tokens": 129,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "billing",
+      "predicted_label": "billing",
+      "error": null
+    },
+    {
+      "case_id": "t26",
+      "tags": [
+        "billing",
+        "ambiguous",
+        "multi_issue"
+      ],
+      "input": "I paid for express shipping on ORD-80123 but it came standard. Want the difference back.",
+      "output": "{\"category\": \"returns_refunds\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": false,
+          "score": 0.0,
+          "reason": "expected 'billing', got 'returns_refunds'"
+        }
+      ],
+      "passed": false,
+      "latency_s": 0.0000644450001345831,
+      "input_tokens": 131,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "billing",
+      "predicted_label": "returns_refunds",
+      "error": null
+    },
+    {
+      "case_id": "t27",
+      "tags": [
+        "technical"
+      ],
+      "input": "The search bar returns nothing for any query.",
+      "output": "{\"category\": \"returns_refunds\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": false,
+          "score": 0.0,
+          "reason": "expected 'technical', got 'returns_refunds'"
+        }
+      ],
+      "passed": false,
+      "latency_s": 0.00006160300017654663,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "technical",
+      "predicted_label": "returns_refunds",
+      "error": null
+    },
+    {
+      "case_id": "t28",
+      "tags": [
+        "account_access"
+      ],
+      "input": "How do I delete my account and all my data?",
+      "output": "{\"category\": \"account_access\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006102800034568645,
+      "input_tokens": 124,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "account_access",
+      "predicted_label": "account_access",
+      "error": null
+    },
+    {
+      "case_id": "t29",
+      "tags": [
+        "returns_refunds",
+        "ambiguous"
+      ],
+      "input": "Return label for ORD-83391 won't print, the link is broken.",
+      "output": "{\"category\": \"returns_refunds\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00005967600009171292,
+      "input_tokens": 128,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "returns_refunds",
+      "predicted_label": "returns_refunds",
+      "error": null
+    },
+    {
+      "case_id": "t30",
+      "tags": [
+        "product_question"
+      ],
+      "input": "Is the stainless pan oven safe?",
+      "output": "{\"category\": \"product_question\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006052200023987098,
+      "input_tokens": 123,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "product_question",
+      "predicted_label": "product_question",
+      "error": null
+    },
+    {
+      "case_id": "t31",
+      "tags": [
+        "shipping"
+      ],
+      "input": "Package for ORD-85520 was sent to my old address, can you redirect it?",
+      "output": "{\"category\": \"shipping\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.0000648220002403832,
+      "input_tokens": 129,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "shipping",
+      "predicted_label": "shipping",
+      "error": null
+    },
+    {
+      "case_id": "t32",
+      "tags": [
+        "billing"
+      ],
+      "input": "I see a charge from you I don't recognise at all.",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.000061034999816911295,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "billing",
+      "predicted_label": "billing",
+      "error": null
+    },
+    {
+      "case_id": "t33",
+      "tags": [
+        "technical",
+        "ambiguous"
+      ],
+      "input": "The mobile app logs me out every few minutes.",
+      "output": "{\"category\": \"account_access\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": false,
+          "score": 0.0,
+          "reason": "expected 'technical', got 'account_access'"
+        }
+      ],
+      "passed": false,
+      "latency_s": 0.00008695799988345243,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "technical",
+      "predicted_label": "account_access",
+      "error": null
+    },
+    {
+      "case_id": "t34",
+      "tags": [
+        "product_question"
+      ],
+      "input": "Just curious whether you'll restock the green colour.",
+      "output": "{\"category\": \"product_question\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006516900020869798,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "product_question",
+      "predicted_label": "product_question",
+      "error": null
+    },
+    {
+      "case_id": "t35",
+      "tags": [
+        "returns_refunds"
+      ],
+      "input": "Item in ORD-88104 is not what I ordered, I got a blue one instead of black.",
+      "output": "{\"category\": \"returns_refunds\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006135899957371294,
+      "input_tokens": 129,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "returns_refunds",
+      "predicted_label": "returns_refunds",
+      "error": null
+    },
+    {
+      "case_id": "t36",
+      "tags": [
+        "account_access"
+      ],
+      "input": "I never received the verification code by SMS to sign in.",
+      "output": "{\"category\": \"account_access\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006141000039860955,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "account_access",
+      "predicted_label": "account_access",
+      "error": null
+    },
+    {
+      "case_id": "t37",
+      "tags": [
+        "technical"
+      ],
+      "input": "Checkout page is extremely slow, takes a minute to load.",
+      "output": "{\"category\": \"technical\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00005996799973218003,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "technical",
+      "predicted_label": "technical",
+      "error": null
+    },
+    {
+      "case_id": "t38",
+      "tags": [
+        "shipping"
+      ],
+      "input": "Can you split ORD-90217 into two shipments?",
+      "output": "{\"category\": \"shipping\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006110799995440175,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "shipping",
+      "predicted_label": "shipping",
+      "error": null
+    },
+    {
+      "case_id": "t39",
+      "tags": [
+        "returns_refunds",
+        "ambiguous"
+      ],
+      "input": "Refund amount for my return was less than what I paid.",
+      "output": "{\"category\": \"returns_refunds\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006143500013422454,
+      "input_tokens": 127,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "returns_refunds",
+      "predicted_label": "returns_refunds",
+      "error": null
+    },
+    {
+      "case_id": "t40",
+      "tags": [
+        "product_question"
+      ],
+      "input": "Does this vacuum work on thick carpets?",
+      "output": "{\"category\": \"product_question\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.000058708000324259046,
+      "input_tokens": 124,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "product_question",
+      "predicted_label": "product_question",
+      "error": null
+    },
+    {
+      "case_id": "t41",
+      "tags": [
+        "billing",
+        "ambiguous"
+      ],
+      "input": "My card was charged but the order never went through.",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00005988100019749254,
+      "input_tokens": 127,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "billing",
+      "predicted_label": "billing",
+      "error": null
+    },
+    {
+      "case_id": "t42",
+      "tags": [
+        "account_access",
+        "urgent",
+        "multi_issue"
+      ],
+      "input": "Hacked account, someone placed orders I didn't make!!",
+      "output": "{\"category\": \"account_access\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006184699986988562,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "account_access",
+      "predicted_label": "account_access",
+      "error": null
+    },
+    {
+      "case_id": "t43",
+      "tags": [
+        "shipping"
+      ],
+      "input": "Estimated delivery for ORD-93342 keeps getting pushed back.",
+      "output": "{\"category\": \"shipping\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006101600001784391,
+      "input_tokens": 127,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "shipping",
+      "predicted_label": "shipping",
+      "error": null
+    },
+    {
+      "case_id": "t44",
+      "tags": [
+        "technical"
+      ],
+      "input": "The product images don't load on Safari.",
+      "output": "{\"category\": \"technical\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00008425800024269847,
+      "input_tokens": 124,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "technical",
+      "predicted_label": "technical",
+      "error": null
+    },
+    {
+      "case_id": "t45",
+      "tags": [
+        "returns_refunds"
+      ],
+      "input": "How many days do I have to send something back?",
+      "output": "{\"category\": \"returns_refunds\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006949399994482519,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "returns_refunds",
+      "predicted_label": "returns_refunds",
+      "error": null
+    },
+    {
+      "case_id": "t46",
+      "tags": [
+        "shipping",
+        "ambiguous"
+      ],
+      "input": "Please cancel order ORD-95561 before it ships.",
+      "output": "{\"category\": \"shipping\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00005943300038779853,
+      "input_tokens": 125,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "shipping",
+      "predicted_label": "shipping",
+      "error": null
+    },
+    {
+      "case_id": "t47",
+      "tags": [
+        "billing"
+      ],
+      "input": "Can I get a receipt emailed again? I lost the original.",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006269499999689288,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "billing",
+      "predicted_label": "billing",
+      "error": null
+    },
+    {
+      "case_id": "t48",
+      "tags": [
+        "account_access"
+      ],
+      "input": "Two-factor codes from the authenticator app are always rejected.",
+      "output": "{\"category\": \"account_access\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.00006249599982766085,
+      "input_tokens": 128,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "account_access",
+      "predicted_label": "account_access",
+      "error": null
+    },
+    {
+      "case_id": "t49",
+      "tags": [
+        "product_question",
+        "ambiguous"
+      ],
+      "input": "Is there a bundle discount if I buy three of these?",
+      "output": "{\"category\": \"product_question\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": true,
+          "score": 1.0,
+          "reason": "match"
+        }
+      ],
+      "passed": true,
+      "latency_s": 0.0001013430000966764,
+      "input_tokens": 124,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "product_question",
+      "predicted_label": "product_question",
+      "error": null
+    },
+    {
+      "case_id": "t50",
+      "tags": [
+        "technical"
+      ],
+      "input": "Error code E42 when uploading a photo for my review.",
+      "output": "{\"category\": \"billing\"}",
+      "tool_calls": [],
+      "grades": [
+        {
+          "grader": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "reason": "valid"
+        },
+        {
+          "grader": "category",
+          "passed": false,
+          "score": 0.0,
+          "reason": "expected 'technical', got 'billing'"
+        }
+      ],
+      "passed": false,
+      "latency_s": 0.00007115000016710837,
+      "input_tokens": 126,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "label": "technical",
+      "predicted_label": "billing",
+      "error": null
+    }
+  ],
+  "metrics": {
+    "n_cases": 50,
+    "accuracy": 0.9,
+    "error_rate": 0.0,
+    "latency_mean_s": 0.00007,
+    "latency_p50_s": 0.000063,
+    "latency_p95_s": 0.000126,
+    "input_tokens": 6311,
+    "output_tokens": 200,
+    "cost_total_usd": 0.0,
+    "cost_per_case_usd": 0.0,
+    "graders": {
+      "category": {
+        "pass_rate": 0.9,
+        "n": 50
+      },
+      "json_schema": {
+        "pass_rate": 1.0,
+        "n": 50
+      }
+    },
+    "tags": {
+      "account_access": {
+        "accuracy": 1.0,
+        "n": 8
+      },
+      "ambiguous": {
+        "accuracy": 0.7778,
+        "n": 9
+      },
+      "billing": {
+        "accuracy": 0.9,
+        "n": 10
+      },
+      "multi_issue": {
+        "accuracy": 0.6667,
+        "n": 3
+      },
+      "product_question": {
+        "accuracy": 1.0,
+        "n": 8
+      },
+      "returns_refunds": {
+        "accuracy": 0.875,
+        "n": 8
+      },
+      "shipping": {
+        "accuracy": 1.0,
+        "n": 8
+      },
+      "technical": {
+        "accuracy": 0.625,
+        "n": 8
+      },
+      "urgent": {
+        "accuracy": 1.0,
+        "n": 3
+      }
+    },
+    "per_label": {
+      "account_access": {
+        "precision": 0.8889,
+        "recall": 1.0,
+        "f1": 0.9412,
+        "support": 8
+      },
+      "billing": {
+        "precision": 0.8182,
+        "recall": 0.9,
+        "f1": 0.8571,
+        "support": 10
+      },
+      "product_question": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8
+      },
+      "returns_refunds": {
+        "precision": 0.7778,
+        "recall": 0.875,
+        "f1": 0.8235,
+        "support": 8
+      },
+      "shipping": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8
+      },
+      "technical": {
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1": 0.7692,
+        "support": 8
+      }
+    },
+    "macro_f1": 0.8985,
+    "label_accuracy": 0.9,
+    "judge_tokens": {
+      "input": 0,
+      "output": 0
+    }
+  }
+}
