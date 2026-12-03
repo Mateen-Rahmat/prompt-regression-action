@@ -1,0 +1,50 @@
+{"id": "t01", "input": "I was charged twice for my last purchase. Please fix this.", "expected": {"category": "billing"}, "tags": ["billing"]}
+{"id": "t02", "input": "Where is my package? Order ORD-10234 was supposed to arrive Monday.", "expected": {"category": "shipping"}, "tags": ["shipping"]}
+{"id": "t03", "input": "I can't log in. The password reset email never shows up.", "expected": {"category": "account_access"}, "tags": ["account_access"]}
+{"id": "t04", "input": "Does the blender come with a spare jar?", "expected": {"category": "product_question"}, "tags": ["product_question"]}
+{"id": "t05", "input": "I want to return the jacket from order ORD-20811, it's too small.", "expected": {"category": "returns_refunds"}, "tags": ["returns_refunds"]}
+{"id": "t06", "input": "The app crashes every time I open the checkout page.", "expected": {"category": "technical"}, "tags": ["technical"]}
+{"id": "t07", "input": "Can I update the card on file for my subscription?", "expected": {"category": "billing"}, "tags": ["billing"]}
+{"id": "t08", "input": "Tracking for ORD-33470 hasn't updated in 6 days.", "expected": {"category": "shipping"}, "tags": ["shipping"]}
+{"id": "t09", "input": "Someone changed my account email without my permission. URGENT.", "expected": {"category": "account_access"}, "tags": ["account_access", "urgent"]}
+{"id": "t10", "input": "Is the 65W charger compatible with the older laptop model?", "expected": {"category": "product_question"}, "tags": ["product_question"]}
+{"id": "t11", "input": "Refund for ORD-41902 still not on my card after two weeks.", "expected": {"category": "returns_refunds"}, "tags": ["returns_refunds"]}
+{"id": "t12", "input": "Your website shows a 500 error when I try to save my address.", "expected": {"category": "technical"}, "tags": ["technical"]}
+{"id": "t13", "input": "Why was I billed for a plan I cancelled last month?", "expected": {"category": "billing"}, "tags": ["billing"]}
+{"id": "t14", "input": "The box for ORD-51177 arrived crushed and the glasses inside are broken.", "expected": {"category": "returns_refunds"}, "tags": ["returns_refunds", "multi_issue"]}
+{"id": "t15", "input": "How do I turn on two-factor authentication?", "expected": {"category": "account_access"}, "tags": ["account_access"]}
+{"id": "t16", "input": "Do you ship to Canada and how long does it take?", "expected": {"category": "shipping"}, "tags": ["shipping"]}
+{"id": "t17", "input": "Promo code SAVE20 isn't being applied at checkout.", "expected": {"category": "billing"}, "tags": ["billing", "ambiguous"]}
+{"id": "t18", "input": "Order ORD-60032 says delivered but nothing is at my door.", "expected": {"category": "shipping"}, "tags": ["shipping"]}
+{"id": "t19", "input": "What is the warranty period on the headphones?", "expected": {"category": "product_question"}, "tags": ["product_question"]}
+{"id": "t20", "input": "Notifications stopped working on Android after the update.", "expected": {"category": "technical"}, "tags": ["technical"]}
+{"id": "t21", "input": "I need an invoice with my company VAT number for ORD-70415.", "expected": {"category": "billing"}, "tags": ["billing"]}
+{"id": "t22", "input": "My account got locked after too many attempts, I need access asap for work.", "expected": {"category": "account_access"}, "tags": ["account_access", "urgent"]}
+{"id": "t23", "input": "Can I exchange the shoes in ORD-72290 for a bigger size instead of a refund?", "expected": {"category": "returns_refunds"}, "tags": ["returns_refunds"]}
+{"id": "t24", "input": "The size guide says M fits 38-40 chest, is that in inches?", "expected": {"category": "product_question"}, "tags": ["product_question"]}
+{"id": "t25", "input": "Payment keeps failing with my Visa even though the bank says it's fine.", "expected": {"category": "billing"}, "tags": ["billing", "ambiguous"]}
+{"id": "t26", "input": "I paid for express shipping on ORD-80123 but it came standard. Want the difference back.", "expected": {"category": "billing"}, "tags": ["billing", "ambiguous", "multi_issue"]}
+{"id": "t27", "input": "The search bar returns nothing for any query.", "expected": {"category": "technical"}, "tags": ["technical"]}
+{"id": "t28", "input": "How do I delete my account and all my data?", "expected": {"category": "account_access"}, "tags": ["account_access"]}
+{"id": "t29", "input": "Return label for ORD-83391 won't print, the link is broken.", "expected": {"category": "returns_refunds"}, "tags": ["returns_refunds", "ambiguous"]}
+{"id": "t30", "input": "Is the stainless pan oven safe?", "expected": {"category": "product_question"}, "tags": ["product_question"]}
+{"id": "t31", "input": "Package for ORD-85520 was sent to my old address, can you redirect it?", "expected": {"category": "shipping"}, "tags": ["shipping"]}
+{"id": "t32", "input": "I see a charge from you I don't recognise at all.", "expected": {"category": "billing"}, "tags": ["billing"]}
+{"id": "t33", "input": "The mobile app logs me out every few minutes.", "expected": {"category": "technical"}, "tags": ["technical", "ambiguous"]}
+{"id": "t34", "input": "Just curious whether you'll restock the green colour.", "expected": {"category": "product_question"}, "tags": ["product_question"]}
+{"id": "t35", "input": "Item in ORD-88104 is not what I ordered, I got a blue one instead of black.", "expected": {"category": "returns_refunds"}, "tags": ["returns_refunds"]}
+{"id": "t36", "input": "I never received the verification code by SMS to sign in.", "expected": {"category": "account_access"}, "tags": ["account_access"]}
+{"id": "t37", "input": "Checkout page is extremely slow, takes a minute to load.", "expected": {"category": "technical"}, "tags": ["technical"]}
+{"id": "t38", "input": "Can you split ORD-90217 into two shipments?", "expected": {"category": "shipping"}, "tags": ["shipping"]}
+{"id": "t39", "input": "Refund amount for my return was less than what I paid.", "expected": {"category": "returns_refunds"}, "tags": ["returns_refunds", "ambiguous"]}
+{"id": "t40", "input": "Does this vacuum work on thick carpets?", "expected": {"category": "product_question"}, "tags": ["product_question"]}
+{"id": "t41", "input": "My card was charged but the order never went through.", "expected": {"category": "billing"}, "tags": ["billing", "ambiguous"]}
+{"id": "t42", "input": "Hacked account, someone placed orders I didn't make!!", "expected": {"category": "account_access"}, "tags": ["account_access", "urgent", "multi_issue"]}
+{"id": "t43", "input": "Estimated delivery for ORD-93342 keeps getting pushed back.", "expected": {"category": "shipping"}, "tags": ["shipping"]}
+{"id": "t44", "input": "The product images don't load on Safari.", "expected": {"category": "technical"}, "tags": ["technical"]}
+{"id": "t45", "input": "How many days do I have to send something back?", "expected": {"category": "returns_refunds"}, "tags": ["returns_refunds"]}
+{"id": "t46", "input": "Please cancel order ORD-95561 before it ships.", "expected": {"category": "shipping"}, "tags": ["shipping", "ambiguous"]}
+{"id": "t47", "input": "Can I get a receipt emailed again? I lost the original.", "expected": {"category": "billing"}, "tags": ["billing"]}
+{"id": "t48", "input": "Two-factor codes from the authenticator app are always rejected.", "expected": {"category": "account_access"}, "tags": ["account_access"]}
+{"id": "t49", "input": "Is there a bundle discount if I buy three of these?", "expected": {"category": "product_question"}, "tags": ["product_question", "ambiguous"]}
+{"id": "t50", "input": "Error code E42 when uploading a photo for my review.", "expected": {"category": "technical"}, "tags": ["technical"]}

@@ -1,0 +1,7 @@
+# Which evaluations to run on every pull request, and how much each metric may drop.
+suites:
+  - name: ticket-triage
+    config: evals/triage.yaml        # an agent-eval-harness run config, relative to this file
+    max_drop:
+      accuracy: 0.02
+      macro_f1: 0.03

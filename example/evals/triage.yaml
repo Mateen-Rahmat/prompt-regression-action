@@ -1,0 +1,19 @@
+name: ticket-triage
+dataset: tickets.jsonl
+target:
+  type: python
+  path: target.py
+label:
+  expected_field: category
+  output_field: category
+graders:
+  - type: json_schema
+    schema:
+      type: object
+      required: [category]
+      properties:
+        category:
+          enum: [billing, shipping, returns_refunds, account_access, technical, product_question]
+  - type: exact_match
+    name: category
+    field: category
