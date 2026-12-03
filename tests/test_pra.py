@@ -13,6 +13,7 @@ from pra.summary import MARKER, render
 
 ROOT = Path(__file__).parent.parent
 EXAMPLE = ROOT / "example"
+FIXTURES = Path(__file__).parent / "fixtures"
 
 
 @pytest.fixture(autouse=True)
@@ -23,7 +24,13 @@ def mock_env(monkeypatch):
 
 
 def copy_example(dest: Path) -> Path:
+    """Copy the example with a pinned known-good prompt.
+
+    The example prompt is meant to be edited in demo pull requests, so tests
+    use their own copy of the original instead of whatever the branch has.
+    """
     shutil.copytree(EXAMPLE, dest)
+    shutil.copy(FIXTURES / "triage_system.txt", dest / "prompts" / "triage_system.txt")
     return dest / "prompt-regression.yaml"
 
 

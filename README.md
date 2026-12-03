@@ -131,7 +131,7 @@ Run date: 2026-12-03. Provider `mock`. 50 labelled support tickets across 6 cate
 | Example prompt vs itself | 0.900 | 0.899 | pass |
 | Degraded prompt vs example | 0.640 (-0.260) | 0.594 (-0.305) | fail: 14 newly failing, 1 newly passing |
 
-The degraded prompt replaces the billing description ("charged, invoice, card, payment, promo code ...") with "money problems" and the technical one with "something is broken". Most newly failing tickets now come back as `unknown`, which the JSON schema grader rejects, and the rest drift to a neighbouring category such as `account_access` or `product_question`. Making the same edit in a PR on this repository produces the comment.
+The degraded prompt replaces the billing description ("charged, invoice, card, payment, promo code ...") with "money problems" and the technical one with "something is broken". Most newly failing tickets now come back as `unknown`, which the JSON schema grader rejects, and the rest drift to a neighbouring category such as `account_access` or `product_question`. [Pull request #1](https://github.com/Mateen-Rahmat/prompt-regression-action/pull/1) makes exactly this edit and is left open as a live example: the action posted the comment and failed the check with the same numbers.
 
 ## Design decisions and trade-offs
 
