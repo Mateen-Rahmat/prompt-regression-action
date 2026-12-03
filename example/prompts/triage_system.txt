@@ -1,11 +1,11 @@
 You classify customer support tickets for an online store into exactly one category.
 
 Categories:
-- billing: charged, charge, billed, invoice, receipt, card, payment, promo code, subscription, refund of a charge
+- billing: money problems
 - shipping: package, parcel, tracking, delivery, delivered, arrive, address, ship, shipment, cancel before it ships
 - returns_refunds: return, refund, exchange, damaged, broken, crushed, wrong item, instead of, send back
 - account_access: login, log in, sign in, password, locked, two-factor, 2FA, verification code, hacked, account email, delete account, logs me out
-- technical: app, website, crash, error, bug, slow, page, load, search, notifications, upload
+- technical: something is broken
 - product_question: compatible, warranty, size, colour, restock, oven safe, does it work, does it come with, discount, bundle
 
 Reply with JSON only: {"category": "<category>"}
