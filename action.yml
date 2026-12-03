@@ -1,0 +1,92 @@
+name: Prompt Regression Check
+description: Run prompt and agent evals with agent-eval-harness on a pull request, diff against the base branch, and comment the result.
+author: Mateen Rahmat
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  config:
+    description: Path to prompt-regression.yaml, relative to the repository root.
+    default: prompt-regression.yaml
+  github-token:
+    description: Token used to post the PR comment. Needs pull-requests write permission.
+    default: ${{ github.token }}
+  comment:
+    description: Post or update a sticky PR comment with the results.
+    default: "true"
+  fail-on-regression:
+    description: Fail the job when any suite regresses or errors.
+    default: "true"
+  provider:
+    description: LLM provider for the evals (mock, openai or anthropic). Keys come from the job's env.
+    default: mock
+  model:
+    description: Optional model override.
+    default: ""
+  python-version:
+    description: Python version used to run the evals.
+    default: "3.11"
+  extra-packages:
+    description: Extra pip packages your eval targets need, space separated (e.g. "anthropic").
+    default: ""
+
+outputs:
+  status:
+    description: pass, fail or error.
+    value: ${{ steps.check.outputs.status }}
+  summary-path:
+    description: Path to the Markdown summary.
+    value: ${{ steps.check.outputs.summary-path }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install prompt-regression-action
+      shell: bash
+      run: pip install --quiet "${{ github.action_path }}" ${{ inputs.extra-packages }}
+
+    - name: Check out the base branch for the baseline
+      id: base
+      if: github.event_name == 'pull_request'
+      shell: bash
+      env:
+        BASE_REF: ${{ github.base_ref }}
+      run: |
+        git fetch --no-tags --depth=1 origin "$BASE_REF"
+        dir="$RUNNER_TEMP/pra-base"
+        rm -rf "$dir"
+        git worktree add --detach "$dir" FETCH_HEAD
+        echo "dir=$dir" >> "$GITHUB_OUTPUT"
+        echo "sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+
+    - name: Run evals and compare
+      id: check
+      shell: bash
+      env:
+        AEH_PROVIDER: ${{ inputs.provider }}
+        AEH_MODEL: ${{ inputs.model }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        CONFIG: ${{ inputs.config }}
+        BASE_DIR: ${{ steps.base.outputs.dir }}
+        BASE_SHA: ${{ steps.base.outputs.sha }}
+        BASE_REF: ${{ github.base_ref }}
+        COMMENT: ${{ inputs.comment }}
+        FAIL: ${{ inputs.fail-on-regression }}
+      run: |
+        args=(--config "$CONFIG" --out-dir "$RUNNER_TEMP/pra-out")
+        if [ -n "$BASE_DIR" ]; then
+          args+=(--baseline-config "$BASE_DIR/$CONFIG" --base-ref "$BASE_REF" --base-sha "$BASE_SHA")
+        fi
+        [ "$COMMENT" = "true" ] && args+=(--comment)
+        [ "$FAIL" = "true" ] && args+=(--fail-on-regression)
+        pra "${args[@]}"
+
+    - name: Remove baseline worktree
+      if: always() && steps.base.outputs.dir != ''
+      shell: bash
+      run: git worktree remove --force "${{ steps.base.outputs.dir }}" || true
